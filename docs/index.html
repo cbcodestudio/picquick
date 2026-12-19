@@ -94,7 +94,7 @@
       <ul>
         <li>Because Picquick isn't code-signed yet, Windows may show <em>“Windows protected your PC”</em>. Click <strong>More info → Run anyway</strong>. You only need to do this once.</li>
         <li>Picquick installs to <code>%LOCALAPPDATA%\Programs\Picquick\picquick.exe</code>.</li>
-        <li>On Windows 11 the menu item is under <strong>Show more options</strong> (or press <kbd>Shift</kbd> while right-clicking).</li>
+        <li><strong>On Windows 11, hold <kbd>Shift</kbd> while you right-click</strong> (or select the image and press <kbd>Shift</kbd>+<kbd>F10</kbd>). The new Windows 11 menu only lists signed, packaged apps, so Picquick appears in the classic menu. On older Windows 11 builds you can also reach that menu through <strong>Show more options</strong>. <a href="#faq-win11">Why?</a></li>
         <li>Picquick is listed in <strong>Settings → Apps → Installed apps</strong>, so you can uninstall it there.</li>
       </ul>
     </details>
@@ -133,7 +133,8 @@
     <div>
       <ol class="howto">
         <li><strong>Select one or more images</strong> in Explorer, Finder or your Linux file manager.</li>
-        <li><strong>Right-click</strong> and choose <strong>Convert Image Format</strong>.</li>
+        <li><strong>Right-click</strong> and choose <strong>Convert Image Format</strong>.
+          On Windows 11, hold <kbd>Shift</kbd> while right-clicking (or press <kbd>Shift</kbd>+<kbd>F10</kbd>) to open the classic menu, where Picquick is listed.</li>
         <li><strong>Click a format.</strong> Picquick converts every selected image and puts the results next to the originals.</li>
         <li>The window <strong>closes on its own</strong> when every file has converted. Untick <em>Close when done</em> to keep it open; the setting is remembered.</li>
       </ol>
@@ -150,6 +151,7 @@
       </div>
 
       <div class="ctx win" data-os="windows">
+        <div class="menu-caption">Shift + right-click (classic menu)</div>
         <div>Open</div><div>Edit</div><div>Print</div><div class="sep"></div>
         <div class="hl"><span class="ico"></span>Convert Image Format</div>
         <div class="sep"></div><div>Open with</div><div>Send to</div><div>Copy</div><div>Properties</div>
@@ -221,6 +223,12 @@
     <p>No. The original is never touched. If a file with the new name already exists, Picquick adds <code>(1)</code>, <code>(2)</code> and so on to the name.</p></details>
   <details><summary>Can I drop files on the window instead?</summary>
     <p>Yes. Open Picquick and drag images onto its window.</p></details>
+  <details id="faq-win11"><summary>Why isn't Picquick in the Windows 11 right-click menu?</summary>
+    <p>The newer Windows 11 right-click menu only shows apps that ship as a signed Windows app package, and Picquick isn't signed yet. Its entry is in the classic menu: hold <kbd>Shift</kbd> while you right-click an image, or select it and press <kbd>Shift</kbd>+<kbd>F10</kbd>.
+    Once Picquick has a code-signing certificate, it will appear in the new menu too.</p></details>
+  <details><summary>Why does Windows or macOS warn me when I first open it?</summary>
+    <p>Picquick isn't code-signed yet. Signing means buying a certificate that proves who published the app, from Microsoft on Windows and Apple on macOS. Until Picquick has one, Windows shows <em>“Windows protected your PC”</em> (click <strong>More info → Run anyway</strong>), and macOS asks you to approve it in <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>. You only need to do this once.
+    Picquick is open source: every download is built by <a href="https://github.com/cbcodestudio/picquick/actions">GitHub Actions</a> straight from the public code.</p></details>
   <details><summary>Is there a command line?</summary>
     <p><code>picquick photo.png other.jpg</code> opens the window for those files. <code>picquick --install</code> and <code>picquick --uninstall</code> install and remove it without opening a window, which is useful for scripted setups.</p></details>
   <details><summary>Does it need admin rights or an internet connection?</summary>

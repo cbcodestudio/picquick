@@ -47,7 +47,8 @@ picquick --uninstall     # remove the menu entry and the installed copy
 
 **Windows Explorer**
 - Picquick adds per-user registry verbs under `HKCU\Software\Classes\SystemFileAssociations`.
-- On Windows 11 the entry is under **Show more options**.
+- On Windows 11, **Shift + right-click** an image, or press **Shift + F10**, to open the classic menu, which lists the entry.
+- The new Windows 11 menu only shows signed, packaged apps. See [Code signing](#code-signing-not-yet-set-up).
 - Picquick is also listed in Settings → Apps, so it can be uninstalled there.
 
 **macOS Finder**
@@ -78,6 +79,66 @@ CI (`.github/workflows/build.yml`) builds and tests on all three platforms:
 - **Linux:** `picquick-linux-x86_64.tar.gz`
 
 On every push to `main`, CI deploys the website (`docs/`) to GitHub Pages, with those builds under `/download/`. Pushing a `v*` tag also attaches the builds to a GitHub Release.
+
+## Code signing (not yet set up)
+
+The builds are currently **unsigned**, which has three effects:
+- **Windows:** SmartScreen shows "Windows protected your PC" on first launch. Users click More info → Run anyway.
+- **Windows 11:** the entry appears only in the classic menu (Shift + right-click), not in the new right-click menu.
+- **macOS:** Gatekeeper blocks the first launch. Users approve it in System Settings → Privacy & Security → Open Anyway.
+
+Since 2023, a Windows code-signing key must live in secure hardware or a cloud signing service. A certificate file stored in a GitHub secret no longer works. The plan:
+
+### Windows: Azure Artifact Signing (formerly Trusted Signing)
+
+Cost and eligibility:
+- About $9.99/month on the Basic plan, which includes 5,000 signatures.
+- Open to organisations in the US, Canada, EU and UK, and to individuals in the US and Canada.
+- Needs a paid pay-as-you-go Azure subscription and identity verification.
+
+One-time setup:
+1. Create an Artifact Signing account and a *Public Trust* certificate profile, and complete identity validation.
+2. Create an Entra app registration with a federated credential for this repo (OIDC, so no stored password). Give it the *Artifact Signing Certificate Profile Signer* role.
+3. Add these repo secrets:
+   - `AZURE_TENANT_ID`
+   - `AZURE_CLIENT_ID`
+   - `AZURE_SUBSCRIPTION_ID`
+   - `AZURE_SIGNING_ENDPOINT`
+   - `AZURE_SIGNING_ACCOUNT`
+   - `AZURE_CERT_PROFILE`
+
+Build changes, once set up:
+- Sign `picquick.exe` in the Windows job with `azure/trusted-signing-action`.
+- Add a Windows 11 menu add-on (an `IExplorerCommand` handler DLL). Ship it in a signed sparse MSIX package and register it with `Add-AppxPackage -ExternalLocation` during self-install.
+  - The package manifest's `Publisher` must exactly match the certificate's subject.
+
+An alternative is a traditional OV certificate kept in a cloud HSM (SSL.com eSigner, DigiCert KeyLocker, Sectigo), at roughly $130–$400/year. Each provider has its own signing tool for CI.
+
+### macOS: Apple Developer ID + notarization
+
+Cost: the Apple Developer Program is $99/year.
+
+One-time setup:
+1. Create a **Developer ID Application** certificate and export it as a `.p12` file.
+2. Create an App Store Connect API key for notarization.
+3. Add these repo secrets:
+   - `MACOS_CERT_P12_BASE64`
+   - `MACOS_CERT_PASSWORD`
+   - `APPLE_API_KEY_ID`
+   - `APPLE_API_ISSUER_ID`
+   - `APPLE_API_KEY_P8`
+
+Build changes, once set up:
+1. Import the certificate into a temporary keychain.
+2. Sign with `codesign --options runtime --timestamp`, which turns on Apple's hardened runtime.
+3. Notarize with `xcrun notarytool submit --wait`.
+4. Staple the result with `xcrun stapler staple`.
+
+### Linux
+
+Linux needs no signing. Publishing SHA-256 checksums next to the downloads is optional.
+
+Make the signing steps conditional on these secrets, so builds without them still work unsigned.
 
 ## Layout
 

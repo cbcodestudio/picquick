@@ -147,6 +147,7 @@ summary { cursor: pointer; }
 }
 .ctx.mac .sub-menu { background: rgba(40, 40, 44, .98); border: 1px solid #4a4a50; }
 .ctx.linux .sub-menu { background: #303030; border: 1px solid #454545; }
+.ctx .menu-caption { font-size: .72rem; color: #9aa3b5; padding: 2px 10px 6px; }
 .illus { font-size: .78rem; color: var(--muted); margin: 14px 0 6px; }
 
 .shots-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 40px; }
