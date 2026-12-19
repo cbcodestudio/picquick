@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picquick: convert images from the right-click menu</title>
+<meta name="description" content="Picquick is a fast, free image format converter for Windows, macOS and Linux. Right-click an image, choose Convert Image Format, pick a format. Done.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%234f8ef7'/><path d='M28 66l16-20 12 14 8-10 12 16z' fill='white'/><circle cx='66' cy='34' r='8' fill='white'/></svg>">
+<link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://picquick.cbcodestudio.com/">
+</head>
+<body>
+
+<header class="hero">
+  <nav class="wrap nav">
+    <a class="brand" href="#"><span class="logo" aria-hidden="true"></span>Picquick</a>
+    <div class="nav-links">
+      <a href="#install">Install</a>
+      <a href="#use">How to use</a>
+      <a href="#formats">Formats</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/cbcodestudio/picquick">GitHub</a>
+    </div>
+  </nav>
+
+  <div class="wrap hero-body">
+    <div class="hero-text">
+      <h1>Convert any image from the right-click menu.</h1>
+      <p class="lede">Right-click an image, choose <strong>Convert Image Format</strong>, then pick a format.
+        Picquick saves the converted copy next to the original. It works on Windows, macOS and Linux, and it's free.</p>
+
+      <div class="downloads" id="downloads">
+        <a class="dl" data-os="windows" href="download/picquick-windows-x86_64.exe" download>
+          <span class="dl-os">Windows</span><span class="dl-file">picquick.exe · 64-bit</span></a>
+        <a class="dl" data-os="mac" href="download/picquick-macos-universal.zip" download>
+          <span class="dl-os">macOS</span><span class="dl-file">Picquick.app · Apple silicon &amp; Intel</span></a>
+        <a class="dl" data-os="linux" href="download/picquick-linux-x86_64.tar.gz" download>
+          <span class="dl-os">Linux</span><span class="dl-file">picquick · x86-64</span></a>
+      </div>
+      <p class="version">Version {{VERSION}} · build {{COMMIT}} · <a href="https://github.com/cbcodestudio/picquick/releases">all releases</a></p>
+    </div>
+
+    <figure class="hero-shot">
+      <div class="window">
+        <div class="titlebar"><i></i><i></i><i></i><span>Picquick: Convert Image Format</span></div>
+        <img src="images/picker.png" width="460" height="340" alt="The Picquick window listing three selected images above a grid of format buttons: PNG, JPEG, WebP, AVIF, GIF, BMP, TIFF, ICO, TGA, QOI and PNM.">
+      </div>
+    </figure>
+  </div>
+</header>
+
+<main>
+
+<section class="wrap" id="what">
+  <h2>What it does</h2>
+  <div class="cards">
+    <div class="card"><h3>One click per conversion</h3><p>Pick a format and the conversion starts straight away. There are no save dialogs and no settings to get through.</p></div>
+    <div class="card"><h3>Saves next to the original</h3><p><code>Holiday photo.jpg</code> becomes <code>Holiday photo.webp</code> in the same folder. Picquick never overwrites a file. If the name is taken, it saves <code>Holiday photo (1).webp</code>.</p></div>
+    <div class="card"><h3>Batch conversion</h3><p>Select several images, right-click once, and all of them open in one window. They convert in parallel on every CPU core.</p></div>
+    <div class="card"><h3>Self-contained and private</h3><p>Picquick is a single file, with no runtime, account or internet connection to set up. Your images never leave your computer.</p></div>
+  </div>
+</section>
+
+<section class="wrap" id="install">
+  <h2>Installation: download it and double-click it</h2>
+  <p class="sub">Picquick installs itself. There is no installer wizard and no admin password.</p>
+
+  <ol class="steps">
+    <li>
+      <h3>Download</h3>
+      <p>Pick your system with the buttons above. The button for the computer you're on is highlighted.</p>
+    </li>
+    <li>
+      <h3>Double-click it</h3>
+      <p>On first launch Picquick copies itself to its install folder and adds <strong>Convert Image Format</strong> to the right-click menu. It then removes the downloaded file.</p>
+    </li>
+    <li>
+      <h3>Done</h3>
+      <p>A confirmation window appears. From now on, right-click any image to convert it.</p>
+    </li>
+  </ol>
+
+  <figure class="shot">
+    <div class="window narrow">
+      <div class="titlebar"><i></i><i></i><i></i><span>Picquick</span></div>
+      <img src="images/installed.png" width="460" height="160" alt="Picquick's confirmation window: 'Installed to ~/.local/bin/picquick. Right-click any image and choose Convert Image Format.' with Uninstall and Close buttons.">
+    </div>
+    <figcaption>The window you see after the first double-click.</figcaption>
+  </figure>
+
+  <div class="os-notes">
+    <details open data-os="windows">
+      <summary><strong>Windows</strong>: first-launch notes</summary>
+      <ul>
+        <li>Because Picquick isn't code-signed yet, Windows may show <em>“Windows protected your PC”</em>. Click <strong>More info → Run anyway</strong>. You only need to do this once.</li>
+        <li>Picquick installs to <code>%LOCALAPPDATA%\Programs\Picquick\picquick.exe</code>.</li>
+        <li>On Windows 11 the menu item is under <strong>Show more options</strong> (or press <kbd>Shift</kbd> while right-clicking).</li>
+        <li>Picquick is listed in <strong>Settings → Apps → Installed apps</strong>, so you can uninstall it there.</li>
+      </ul>
+    </details>
+    <details data-os="mac">
+      <summary><strong>macOS</strong>: first-launch notes</summary>
+      <ul>
+        <li>Double-click the downloaded zip to unpack <code>Picquick.app</code>, then double-click the app.</li>
+        <li>Picquick isn't notarised yet, so macOS may block the first launch. Open <strong>System Settings → Privacy &amp; Security</strong>, scroll down and click <strong>Open Anyway</strong>. On older macOS, right-click the app and choose <strong>Open</strong> instead.</li>
+        <li>Picquick installs to <code>~/Applications/Picquick.app</code>. The menu item is a Finder <strong>Quick Action</strong>.</li>
+        <li>If the copy in Downloads is still there after installing, you can delete it.</li>
+      </ul>
+    </details>
+    <details data-os="linux">
+      <summary><strong>Linux</strong>: first-launch notes</summary>
+      <ul>
+        <li>Extract the archive and double-click <code>picquick</code>. If your file manager doesn't run programs on double-click, run <code>./picquick</code> in a terminal instead.</li>
+        <li>Picquick installs to <code>~/.local/bin/picquick</code>.</li>
+        <li>It adds menu entries for whichever of these file managers it finds:
+          <ul>
+            <li>Nautilus (GNOME), under the <strong>Scripts</strong> submenu</li>
+            <li>Dolphin (KDE)</li>
+            <li>Nemo (Cinnamon)</li>
+            <li>Thunar (XFCE); restart Thunar once</li>
+          </ul>
+          On every desktop it also adds <strong>Open With → Picquick</strong>.
+        </li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<section class="wrap" id="use">
+  <h2>Using it from the right-click menu</h2>
+
+  <div class="use-grid">
+    <div>
+      <ol class="howto">
+        <li><strong>Select one or more images</strong> in Explorer, Finder or your Linux file manager.</li>
+        <li><strong>Right-click</strong> and choose <strong>Convert Image Format</strong>.</li>
+        <li><strong>Click a format.</strong> Picquick converts every selected image and puts the results next to the originals.</li>
+        <li>The window <strong>closes on its own</strong> when every file has converted. Untick <em>Close when done</em> to keep it open; the setting is remembered.</li>
+      </ol>
+      <p class="hint">Keyboard: <kbd>Esc</kbd> closes the window.</p>
+      <p class="hint">For JPEG and AVIF, set the <strong>Quality</strong> slider before you click. Picquick remembers the setting for next time.</p>
+    </div>
+
+    <!-- Illustrations of the context menus (not screenshots). -->
+    <div class="menus" aria-label="Illustration of the right-click menu on each operating system">
+      <div class="menu-tabs" role="tablist">
+        <button role="tab" data-os="windows" aria-selected="true">Windows</button>
+        <button role="tab" data-os="mac" aria-selected="false">macOS</button>
+        <button role="tab" data-os="linux" aria-selected="false">Linux</button>
+      </div>
+
+      <div class="ctx win" data-os="windows">
+        <div>Open</div><div>Edit</div><div>Print</div><div class="sep"></div>
+        <div class="hl"><span class="ico"></span>Convert Image Format</div>
+        <div class="sep"></div><div>Open with</div><div>Send to</div><div>Copy</div><div>Properties</div>
+      </div>
+      <div class="ctx mac" data-os="mac" hidden>
+        <div>Open</div><div>Open With</div><div class="sep"></div><div>Get Info</div><div>Rename</div><div>Copy</div>
+        <div class="sep"></div><div>Quick Actions ›
+          <div class="sub-menu"><div>Rotate Left</div><div>Create PDF</div><div class="hl">Convert Image Format</div></div>
+        </div>
+      </div>
+      <div class="ctx linux" data-os="linux" hidden>
+        <div>Open With Image Viewer</div><div>Open With Other Application</div><div class="sep"></div>
+        <div>Scripts ›
+          <div class="sub-menu"><div class="hl">Convert Image Format</div></div>
+        </div>
+        <div class="sep"></div><div>Cut</div><div>Copy</div><div>Rename…</div>
+      </div>
+      <p class="illus">Illustration. The exact menu depends on your OS version and file manager.</p>
+    </div>
+  </div>
+
+  <div class="shots-2">
+    <figure>
+      <div class="window"><div class="titlebar"><i></i><i></i><i></i><span>Pick a format</span></div>
+        <img src="images/picker.png" width="460" height="340" alt="Three images queued, with format buttons below."></div>
+      <figcaption>1. Pick a format. The selected images are listed with their type and size.</figcaption>
+    </figure>
+    <figure>
+      <div class="window"><div class="titlebar"><i></i><i></i><i></i><span>Done</span></div>
+        <img src="images/done.png" width="460" height="340" alt="All three images converted to WebP, each with a green tick and its new file name."></div>
+      <figcaption>2. Done. Each new file is saved next to its original. <em>Show in folder</em> opens the folder.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap" id="formats">
+  <h2>Supported formats</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Format</th><th>Open</th><th>Save as</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>PNG</td><td>✓</td><td>✓</td><td>Lossless, keeps transparency</td></tr>
+      <tr><td>JPEG</td><td>✓</td><td>✓</td><td>Quality slider; transparent areas become white</td></tr>
+      <tr><td>WebP</td><td>✓</td><td>✓</td><td>Saved lossless, keeps transparency</td></tr>
+      <tr><td>AVIF</td><td></td><td>✓</td><td>Very small files; quality slider</td></tr>
+      <tr><td>GIF</td><td>✓</td><td>✓</td><td>First frame of animations</td></tr>
+      <tr><td>BMP</td><td>✓</td><td>✓</td><td></td></tr>
+      <tr><td>TIFF</td><td>✓</td><td>✓</td><td>First page</td></tr>
+      <tr><td>ICO</td><td>✓</td><td>✓</td><td>Scaled to fit 256×256</td></tr>
+      <tr><td>TGA</td><td>✓</td><td>✓</td><td></td></tr>
+      <tr><td>QOI</td><td>✓</td><td>✓</td><td>Fast lossless</td></tr>
+      <tr><td>PNM</td><td>✓</td><td>✓</td><td><code>.ppm .pgm .pbm .pam</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="hint">Picquick reads a file's actual contents, so a PNG that has been renamed to <code>.jpg</code> still opens correctly.</p>
+</section>
+
+<section class="wrap" id="faq">
+  <h2>FAQ</h2>
+  <details><summary>How do I uninstall Picquick?</summary>
+    <p><strong>Windows:</strong> Settings → Apps → Installed apps → Picquick → Uninstall.<br>
+    <strong>macOS:</strong> open Picquick from your Applications folder and click <strong>Uninstall Picquick</strong>.<br>
+    <strong>Linux:</strong> open Picquick from your app launcher, or run <code>~/.local/bin/picquick</code>, and click <strong>Uninstall Picquick</strong>.<br>
+    Either way, Picquick removes the menu entry and its own files.</p></details>
+  <details><summary>How do I update to a new version?</summary>
+    <p>Download the new version and double-click it. It replaces the installed copy, and the menu entry keeps working.</p></details>
+  <details><summary>Will it overwrite my files?</summary>
+    <p>No. The original is never touched. If a file with the new name already exists, Picquick adds <code>(1)</code>, <code>(2)</code> and so on to the name.</p></details>
+  <details><summary>Can I drop files on the window instead?</summary>
+    <p>Yes. Open Picquick and drag images onto its window.</p></details>
+  <details><summary>Is there a command line?</summary>
+    <p><code>picquick photo.png other.jpg</code> opens the window for those files. <code>picquick --install</code> and <code>picquick --uninstall</code> install and remove it without opening a window, which is useful for scripted setups.</p></details>
+  <details><summary>Does it need admin rights or an internet connection?</summary>
+    <p>No to both. Picquick installs for your user account only, and it works entirely offline.</p></details>
+</section>
+
+</main>
+
+<footer class="wrap footer">
+  <p>Picquick is open source. <a href="https://github.com/cbcodestudio/picquick">Source code, issues and releases on GitHub</a>.</p>
+</footer>
+
+<script>
+  // Highlight the download and notes for the visitor's OS.
+  const ua = navigator.userAgent;
+  const os = /Windows/i.test(ua) ? 'windows' : /Mac/i.test(ua) ? 'mac' : /Linux|X11/i.test(ua) ? 'linux' : null;
+  if (os) {
+    document.querySelector(`.dl[data-os="${os}"]`)?.classList.add('primary');
+    document.querySelectorAll('.os-notes details').forEach(d => d.open = d.dataset.os === os);
+  }
+  // Context-menu illustration tabs.
+  const tabs = document.querySelectorAll('.menu-tabs button');
+  function show(which) {
+    tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.os === which));
+    document.querySelectorAll('.ctx').forEach(m => m.hidden = m.dataset.os !== which);
+  }
+  tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.os)));
+  if (os) show(os);
+</script>
+</body>
+</html>
