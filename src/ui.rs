@@ -84,7 +84,8 @@ fn run_inner(
     incoming: Option<Receiver<PathBuf>>,
     setup_message: Option<SetupMessage>,
 ) -> eframe::Result {
-    let height = if files.is_empty() { 230.0 } else { 340.0 };
+    let setup_height = if cfg!(windows) { 320.0 } else { 230.0 };
+    let height = if files.is_empty() { setup_height } else { 340.0 };
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_title("Picquick — Convert Image Format")
@@ -212,7 +213,7 @@ impl App {
                     match (&item.status, &item.probe) {
                         (Status::Done(out), _) => {
                             let out_name = out.file_name().unwrap_or_default().to_string_lossy();
-                            ui.label(RichText::new(format!("→ {out_name}")).weak());
+                            ui.label(RichText::new(format!("saved as {out_name}")).weak());
                         }
                         (Status::Failed(e), _) | (_, Err(e)) => {
                             ui.label(RichText::new(e).color(Color32::from_rgb(220, 70, 70)).small());
@@ -278,6 +279,9 @@ impl App {
             ui.label(format!("Right-click any image and choose “{}”.", integration::MENU_LABEL));
         } else {
             ui.label("Picquick isn't in the right-click menu yet.");
+        }
+        if cfg!(windows) && integration::is_installed() {
+            windows11_tip(ui);
         }
         ui.add_space(14.0);
 
@@ -387,4 +391,24 @@ impl eframe::App for App {
         storage.set_string(AUTO_CLOSE_KEY, self.auto_close.to_string());
         storage.set_string(QUALITY_KEY, self.quality.to_string());
     }
+}
+
+/// The new Windows 11 context menu hides classic (unsigned) shell verbs;
+/// tell the user how to reach ours.
+fn windows11_tip(ui: &mut egui::Ui) {
+    ui.add_space(10.0);
+    egui::Frame::new()
+        .fill(Color32::from_rgb(38, 44, 60))
+        .stroke(egui::Stroke::new(1.0, Color32::from_rgb(79, 142, 247)))
+        .corner_radius(6)
+        .inner_margin(10)
+        .show(ui, |ui| {
+            ui.set_width(ui.available_width());
+            ui.label(RichText::new("Windows 11 tip").strong());
+            ui.label(format!(
+                "Hold Shift while you right-click an image (or press Shift+F10) \
+                 to open the classic menu, where you'll find “{}”.",
+                integration::MENU_LABEL
+            ));
+        });
 }

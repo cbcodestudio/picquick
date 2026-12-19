@@ -2668,6 +2668,7 @@ dependencies = [
  "anyhow",
  "dirs",
  "eframe",
+ "egui",
  "image",
  "interprocess",
  "opener",
