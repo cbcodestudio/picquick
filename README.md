@@ -26,15 +26,16 @@ Every codec is pure Rust, so Picquick needs no system image libraries. It detect
 
 **Download it from the website: https://picquick.cbcodestudio.com**
 
-To install, double-click the downloaded file. On first launch Picquick installs itself:
-1. It copies itself to a per-user install location. This needs no admin rights.
+**One click installs it.** Open the downloaded file, either from your browser's download list or by double-clicking it in your Downloads folder. On first launch Picquick:
+1. Copies itself to a per-user install location. This needs no admin rights.
    - Windows: `%LOCALAPPDATA%\Programs\Picquick\picquick.exe`
    - macOS: `~/Applications/Picquick.app`
    - Linux: `~/.local/bin/picquick`
-2. It adds **Convert Image Format** to the right-click menu.
-3. It removes the downloaded file.
+2. Adds **Convert Image Format** to the right-click menu.
 
-Later double-clicks, of the installed copy, open a status window with an **Uninstall** button. To update, double-click a newer download; it replaces the installed copy.
+The downloaded file is left untouched, so you can keep it or delete it.
+
+Opening Picquick again later shows a status window with an **Uninstall** button. To update, open a newer download; it replaces the installed copy.
 
 To install and uninstall from scripts:
 

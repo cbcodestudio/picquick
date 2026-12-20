@@ -1,6 +1,6 @@
 //! Self-install: the downloaded binary copies itself to a per-user install
-//! location, registers the right-click menu against that copy, and removes
-//! the download. No admin rights needed on any OS.
+//! location and registers the right-click menu against that copy. The
+//! downloaded file is left where it is. No admin rights needed on any OS.
 //!
 //!   Windows: %LOCALAPPDATA%\Programs\Picquick\picquick.exe
 //!   macOS:   ~/Applications/Picquick.app
@@ -50,7 +50,7 @@ pub fn running_installed() -> bool {
 }
 
 /// Copy this binary to the install location (replacing an older install),
-/// register the menu, and remove the original download.
+/// and register the menu. The downloaded original is left untouched.
 /// Returns the installed path.
 pub fn install() -> Result<PathBuf> {
     let src = current_exe()?;
@@ -62,10 +62,6 @@ pub fn install() -> Result<PathBuf> {
     integration::install(&dest)?;
     #[cfg(windows)]
     register_uninstaller(&dest)?;
-
-    if !same_file(&src, &dest) {
-        remove_download(&src);
-    }
     Ok(dest)
 }
 
@@ -89,11 +85,11 @@ pub fn uninstall() -> Result<()> {
             delete_after_exit(&inst);
         } else {
             fs::remove_file(&inst).with_context(|| format!("cannot remove {}", inst.display()))?;
+            #[cfg(windows)]
+            if let Some(dir) = inst.parent() {
+                let _ = fs::remove_dir(dir); // only succeeds once empty
+            }
         }
-    }
-    #[cfg(windows)]
-    if let Some(dir) = inst.parent() {
-        let _ = fs::remove_dir(dir); // only succeeds once empty
     }
     let _ = inst;
     Ok(())
@@ -131,24 +127,8 @@ fn copy_binary(src: &Path, dest: &Path) -> Result<()> {
     Ok(())
 }
 
-/// Delete the downloaded file (or, on macOS, the downloaded .app bundle).
-fn remove_download(src: &Path) {
-    #[cfg(target_os = "macos")]
-    {
-        // Downloads launched from a quarantined location run from a read-only
-        // translocated copy; removal then just fails, which is fine.
-        if let Some(app) = src.ancestors().find(|p| p.extension().is_some_and(|e| e == "app")) {
-            let _ = fs::remove_dir_all(app);
-            return;
-        }
-    }
-    #[cfg(windows)]
-    delete_after_exit(src);
-    #[cfg(not(windows))]
-    let _ = fs::remove_file(src);
-}
-
-/// Windows can't delete a running .exe; ask cmd to do it once we've exited.
+/// Windows can't delete a running .exe, so a hidden PowerShell waits for
+/// this process to exit, then removes the file and its (now empty) folder.
 /// On Unix, deleting a running binary is fine.
 #[cfg(not(target_os = "macos"))]
 fn delete_after_exit(path: &Path) {
@@ -156,10 +136,18 @@ fn delete_after_exit(path: &Path) {
     {
         use std::os::windows::process::CommandExt;
         const CREATE_NO_WINDOW: u32 = 0x0800_0000;
-        let script = format!("ping 127.0.0.1 -n 3 >nul & del /f /q \"{}\"", path.display());
-        let _ = std::process::Command::new("cmd")
-            .arg("/C")
-            .raw_arg(&script)
+        let quote = |p: &Path| format!("'{}'", p.display().to_string().replace('\'', "''"));
+        let dir = path.parent().unwrap_or(path);
+        let script = format!(
+            "Wait-Process -Id {pid} -ErrorAction SilentlyContinue; \
+             Remove-Item -LiteralPath {file} -Force -ErrorAction SilentlyContinue; \
+             if (-not (Get-ChildItem -LiteralPath {dir} -Force)) {{ Remove-Item -LiteralPath {dir} -Force }}",
+            pid = std::process::id(),
+            file = quote(path),
+            dir = quote(dir),
+        );
+        let _ = std::process::Command::new("powershell.exe")
+            .args(["-NoProfile", "-NonInteractive", "-WindowStyle", "Hidden", "-Command", &script])
             .creation_flags(CREATE_NO_WINDOW)
             .spawn();
     }
